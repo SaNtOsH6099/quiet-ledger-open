@@ -8,8 +8,8 @@ AUD = os.path.join(HERE, "audio")
 OUT = os.path.join(HERE, "output.mp4")
 W, H, FPS, DUR = 1080, 1920, 30, 55.0
 NF = int(DUR * FPS)
-FONT = "C:/Windows/Fonts/arialbd.ttf"
-FONT2 = "C:/Windows/Fonts/segoeui.ttf"
+FONT = os.path.join(os.path.dirname(__file__), "fonts", "PTSerif-Bold.ttf")
+FONT2 = FONT
 
 random.seed(1959)
 np.random.seed(1959)
