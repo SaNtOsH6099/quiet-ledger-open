@@ -1,0 +1,56 @@
+name: Render Dyatlov short
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install --quiet pillow numpy opencv-python-headless
+      - name: Render shard ${{ matrix.shard }}
+        run: python render_shard.py ${{ matrix.shard }}
+      - name: Upload segment
+        uses: actions/upload-artifact@v4
+        with:
+          name: segment-${{ matrix.shard }}
+          path: segments/segment_${{ matrix.shard }}.mp4
+          retention-days: 1
+
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Download segments
+        uses: actions/download-artifact@v4
+        with:
+          pattern: segment-*
+          path: segments
+          merge-multiple: true
+      - name: Concatenate and mux
+        run: |
+          rm -f list.txt
+          for i in $(seq 0 19); do echo "file segments/segment_$i.mp4" >> list.txt; done
+          ffmpeg -y -f concat -safe 0 -i list.txt -i audio/final.wav \
+            -c:v copy -c:a aac -b:a 192k -shortest output.mp4
+      - name: Upload final video
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-video
+          path: output.mp4
+          retention-days: 7
