@@ -1,45 +1,45 @@
-# Dyatlov Pass — 9:16 short documentary
+# Dyatlov Pass — 9:16 short documentary (v2)
 
-A 55-second vertical documentary about the 1959 Dyatlov Pass incident, built from
-public-domain archival evidence, freely licensed photography, procedural parallax,
-particles, and a generated ambient soundtrack.
+Final deliverable: **`output.mp4`** — 1080×1920, 30 fps, ~58 s, H.264 + AAC.
 
-## Output
-- `output.mp4` — 1080×1920, 30 fps, ~55 s, H.264 + AAC
+## What changed in v2
+- Real licensed video clips mixed with archival stills (not just zooms on photos)
+- 16 sentence-synced caption cards with drop shadows; the full script is on screen
+- Narration re-mixed louder with ambient ducked underneath
+- Varied motion recipes: push, pull, whip, tilt, pan, rotate, clip pans/zooms
+- Real transitions between shots: fade, fade-white, wipe-left, slide-up, radial
+- Higher-quality particles: three depth layers of soft snowflakes, wind streaks,
+  out-of-focus bokeh flakes, and glowing embers
+- Punchier grade with unsharp masking and subtle grain (no haze layer)
 
-## Files
-- `script.md` — narration, beat sheet, fact-check, sources
-- `scenes.md` — shot-by-shot plan (asset, motion, particles, text, sound for every shot)
-- `narration.txt` — final narration
-- `audio/` — narration segments, mixed soundtrack
-- `images/` — downloaded source photography
-- `render_video.py` — the full animation + encode pipeline
-- `test_frames.py` / `testframes/` — one QC frame per shot
-- `qc.py` — checks the final MP4 and extracts review frames
+## Files kept (nothing else)
+- `output.mp4` — final video
+- `v2_build.py` — rebuilds the entire v2 video from sources
+- `v2_particles.py` — regenerates the high-quality particle loops
+- `clips/` — four normalized licensed video clips used by the edit
+- `assets/` — particle loop videos
+- `images/` — archival and location stills
+- `fonts/PTSerif-Bold.ttf` — bundled cross-platform caption font (SIL OFL)
+- `script.md`, `scenes.md` — script, fact-check, original shot plan
+- `.github/workflows/` — render + scheduled cleanup workflows
+- `cleanup_artifacts.py` — remote artifact/run expiry
 
-## Re-render
+## Rebuild
 ```
-python build_audio_segments.py
-python render_video.py
+python v2_particles.py   # only if particle loops need regenerating
+python v2_build.py       # regenerates everything, writes output_v2.mp4
 ```
-Requires Python 3.12, Pillow, numpy, gTTS, FFmpeg on PATH.
+Requires Python 3.12 + Pillow, numpy, gTTS, and FFmpeg on PATH.
 
-## Image credits / licenses
-| File | Source | License |
-|---|---|---|
-| `archival_tent.jpg` | Wikimedia Commons, "Dyatlov Pass incident 02" (Soviet investigators, 1959) | Public domain |
-| `case_file.jpg` | Wikimedia Commons, "Dyatlov.Volume 1.Page 384" | Public domain |
-| `memorial.jpg` | Wikimedia Commons, tomb at Mikhailovskoe Cemetery (D. Nikishin) | Public domain |
-| `pines_3.jpg`, `pines_1.jpg` | Wikimedia Commons, "Snow on pines in Tuntorp" (W.carter) | CC BY-SA 4.0 |
-| `footprints.jpg` | Wikimedia Commons, "Footprints in snow in Vermont" | CC BY-SA 4.0 |
-| `snowy_forest.jpg`, `fog_forest.jpg` | Wikimedia Commons (Unsplash, Emily Morter) | CC0 |
-| `map.png` | Wikimedia Commons (Merikanto) | CC BY-SA 4.0 |
+## Sources / licenses
+- Archival tent + investigation file: Wikimedia Commons, public domain
+- Memorial: Wikimedia Commons, public domain
+- Snow pines / footprints: Wikimedia Commons, CC BY-SA 4.0
+- Snowy forest / fog forest: Wikimedia Commons (Unsplash), CC0
+- Video clips: Wikimedia Commons — Snowfall, Snow crystals / winter forest,
+  Walk in a winter forest, Lake Okanagan winter (CC BY / CC BY-SA / CC0)
+- Font: PT Serif Bold, SIL Open Font License
 
-Scientific diagram in shot 10 is drawn procedurally; no external image used.
-
-## Factual basis
-See `script.md`. Key sources: BBC News, Gaume & Puzrin (2021, *Communications Earth &
-Environment*), the Russian Investigative Committee, Wikipedia.
-
-**Note:** the exact reason the hikers left the tent half-dressed remains unexplained;
-the film says so explicitly rather than presenting the avalanche model as settled fact.
+Factual sources: BBC News, Gaume & Puzrin 2021 (*Communications Earth & Environment*),
+Russian Investigative Committee. The unresolved reason the hikers fled is stated
+explicitly rather than presented as solved.
